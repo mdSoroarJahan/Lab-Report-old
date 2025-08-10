@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harvard University</title>
+    <!-- Bootstrap CSS for offcanvas -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header with glass effect */
+        .header {
+            background: rgba(20, 20, 20, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .alert-bar {
+            background: linear-gradient(135deg, #A41E35, #8B1538);
+            padding: 12px 0;
+            font-size: 14px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .alert-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .alert-bar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .main-header {
+            padding: 20px 0;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .harvard-shield {
+            width: 45px;
+            height: 50px;
+            background: linear-gradient(135deg, #A41E35, #d4526a);
+            margin-right: 18px;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(164, 30, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover .harvard-shield {
+            box-shadow: 0 6px 20px rgba(164, 30, 53, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-btn, .menu-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+        }
+
+        .search-btn:hover, .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Enhanced Offcanvas */
+        .offcanvas {
+            background: linear-gradient(135deg, #2c3e50, #34495e) !important;
+            border-left: 3px solid #3498db;
+        }
+
+        .offcanvas-header {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            color: white;
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .offcanvas-title {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-close {
+            filter: invert(1) brightness(1.5);
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .offcanvas-menu-item {
+            padding: 1.2rem 1.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-weight: 500;
+            position: relative;
+            background: transparent;
+        }
+
+        .offcanvas-menu-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(135deg, #3498db, rgba(52, 152, 219, 0.3));
+            transition: width 0.3s ease;
+        }
+
+        .offcanvas-menu-item:hover {
+            background-color: rgba(52, 152, 219, 0.2);
+            color: #ffffff;
+            transform: translateX(10px);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .offcanvas-menu-item:hover::before {
+            width: 4px;
+        }
+
+        .menu-icon {
+            font-size: 1.3rem;
+            margin-right: 0.8rem;
+            filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Enhanced Portfolio Submenu */
+        .portfolio-submenu {
+            display: none;
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            border-left: 4px solid #3498db;
+            margin: 0 1rem 1rem 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .portfolio-submenu.show {
+            display: block;
+            animation: slideDownFade 0.4s ease;
+        }
+
+        @keyframes slideDownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .portfolio-sub-item {
+            padding: 1rem 1.8rem;
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            background: transparent;
+        }
+
+        .portfolio-sub-item:last-child {
+            border-bottom: none;
+        }
+
+        .portfolio-sub-item:hover {
+            background: rgba(52, 152, 219, 0.3);
+            color: #ffffff;
+            transform: translateX(8px);
+            padding-left: 2.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .portfolio-arrow {
+            float: right;
+            transition: transform 0.3s ease;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+            filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.3));
+        }
+
+        .portfolio-arrow.rotated {
+            transform: rotate(180deg);
+            color: #3498db;
+        }
+
+        /* Enhanced Hero Section */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(164, 30, 53, 0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect width="1200" height="600" fill="%23654321"/><g opacity="0.4"><rect x="100" y="200" width="80" height="60" fill="%238B4513"/><rect x="200" y="180" width="100" height="80" fill="%238B4513"/><rect x="320" y="190" width="90" height="70" fill="%238B4513"/><rect x="450" y="170" width="110" height="90" fill="%238B4513"/><rect x="580" y="185" width="85" height="75" fill="%238B4513"/><rect x="700" y="175" width="95" height="85" fill="%238B4513"/><rect x="820" y="195" width="75" height="65" fill="%238B4513"/><rect x="920" y="180" width="88" height="80" fill="%238B4513"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Enhanced Leadership Section */
+        .leadership-section {
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            padding: 40px 0;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .leadership-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .leadership-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .leadership-description {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+
+        /* Enhanced Impact Section */
+        .impact-section {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .impact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23A41E35" opacity="0.1"/></svg>') repeat;
+            background-size: 100px 100px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .impact-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 80px;
+        }
+
+        .impact-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .impact-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #A41E35, #d4526a);
+            border-radius: 2px;
+        }
+
+        /* Enhanced Cards and Interactive Elements */
+        .article-card, .portfolio-item {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            background: white;
+            position: relative;
+        }
+
+        .article-card:hover, .portfolio-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .grid-item {
+            border-radius: 20px;
+            background: linear-gradient(135deg, #A41E35, #654321, #d4526a);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .grid-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(164, 30, 53, 0.3);
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .grid-item:hover::before {
+            opacity: 1;
+        }
+
+        /* Enhanced Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #A41E35;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #A41E35, #d4526a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Enhanced Buttons */
+        .learn-more-btn, .video-play-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #A41E35;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 25px;
+            background: rgba(164, 30, 53, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .learn-more-btn:hover, .video-play-btn:hover {
+            background: #A41E35;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(164, 30, 53, 0.3);
+            border-color: #A41E35;
+        }
+
+        .learn-more-btn::before {
+            content: '→';
+            background: #A41E35;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .learn-more-btn:hover::before {
+            background: white;
+            color: #A41E35;
+            transform: translateX(5px);
+        }
+
+        /* Content Sections */
+        .content-sections {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-section, .portfolio-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            margin: 60px 0;
+        }
+
+        .about-section {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+        }
+
+        .about-content h2, .portfolio-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        /* Enhanced Footer */
+        .footer {
+            background: linear-gradient(135deg, #000, #1a1a1a);
+            color: white;
+            padding: 80px 0 40px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #A41E35, transparent);
+        }
+
+        .footer-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .social-links a {
+            color: #ccc;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .social-links a:hover {
+            color: #A41E35;
+            background: rgba(164, 30, 53, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive enhancements */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .impact-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .header-actions {
+                gap: 10px;
+            }
+
+            .search-btn, .menu-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .stat-item h3 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="alert-bar">
+            <div class="container">
+                <a href="https://daffodilvarsity.edu.bd/" target="_blank" style="color: white; text-decoration: none;">Learn about our lawsuits to protect our students and researchers</a>
+            </div>
+        </div>
+        <div class="main-header">
+            <div class="header-container">
+                <a href="https://daffodilvarsity.edu.bd/" target="_blank" class="logo">
+                    <div class="harvard-shield">H</div>
+                    <div class="logo-text">HARVARD<br>UNIVERSITY</div>
+                </a>
+                <div class="header-actions">
+                    <button class="search-btn" onclick="window.open('https://daffodilvarsity.edu.bd/', '_blank')">🔍 Search</button>
+                    <button class="menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+                        ☰ Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Offcanvas Menu -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasMenuLabel">Navigation Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <div class="list-group list-group-flush">
+                <a href="./Aboutme/me.html" class="offcanvas-menu-item" target="_blank">
+                    <span class="menu-icon">👤</span>About Me
+                </a>
+                
+                <!-- Portfolio with submenu -->
+                <div class="offcanvas-menu-item" onclick="togglePortfolioSubmenu()">
+                    <span class="menu-icon">💼</span>Portfolio
+                    <span class="portfolio-arrow">▼</span>
+                </div>
+                
+                <!-- Portfolio Submenu -->
+                <div class="portfolio-submenu" id="portfolioSubmenu">
+                    <a href="https://github.com/mdSoroarJahan/Calculator" class="portfolio-sub-item" target="_blank">
+                        <span class="menu-icon">🔢</span>Calculator
+                    </a>
+                    <a href="https://github.com/mdSoroarJahan/Lab-report-of-WE" class="portfolio-sub-item" target="_blank">
+                        <span class="menu-icon">💍</span>Marriage Biodata
+                    </a>
+                    <a href="https://github.com/mdSoroarJahan/Daraz-Clone" class="portfolio-sub-item" target="_blank">
+                        <span class="menu-icon">🛒</span>Daraz Clone
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ideas to<br>Enterprise</h1>
+            <p>Across Harvard's campus, our students, scholars, and faculty turn ideas into ventures that solve problems and create value.</p>
+        </div>
+        <div class="leadership-section">
+            <div class="leadership-content">
+                <div class="leadership-text">
+                    <h3>Foundational principles of leadership</h3>
+                    <div class="leadership-description">
+                        In this free online course you can explore strategies for leading in a changing world, new ways to approach complex organizational systems, and how to take thoughtful action.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2>About Me</h2>
+                <p>Welcome to my personal section. I am passionate about innovation, education, and creating meaningful impact through technology and research.</p>
+                <p>My journey at Harvard has been focused on bridging the gap between academic excellence and real-world applications, working with diverse teams to solve complex challenges.</p>
+                <p>I believe in the power of collaboration, continuous learning, and the pursuit of knowledge that can transform communities and industries.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio-section">
+        <div class="container">
+            <div class="portfolio-content">
+                <h2>Portfolio</h2>
+                <p>Here are some of the projects and initiatives I've been involved in, showcasing my commitment to innovation and excellence.</p>
+                
+                <div class="portfolio-grid">
+                    <div class="portfolio-item" onclick="window.open('https://daffodilvarsity.edu.bd/', '_blank')" style="cursor: pointer;">
+                        <div class="portfolio-item-image"></div>
+                        <div class="portfolio-item-content">
+                            <h3>Research Project Alpha</h3>
+                            <p>Innovative research in sustainable technology solutions, focusing on environmental impact and scalable implementation.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" onclick="window.open('https://daffodilvarsity.edu.bd/', '_blank')" style="cursor: pointer;">
+                        <div class="portfolio-item-image"></div>
+                        <div class="portfolio-item-content">
+                            <h3>Educational Initiative</h3>
+                            <p>Developing educational programs that bridge theoretical knowledge with practical application in real-world scenarios.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" onclick="window.open('https://daffodilvarsity.edu.bd/', '_blank')" style="cursor: pointer;">
+                        <div class="portfolio-item-image"></div>
+                        <div class="portfolio-item-content">
+                            <h3>Community Outreach</h3>
+                            <p>Leading community engagement projects that promote social responsibility and positive impact in local communities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="impact-section">
+        <div class="container">
+            <div class="impact-header">
+                <div class="impact-title">
+                    <h2>Harvard's impact</h2>
+                </div>
+                <div class="impact-description">
+                    <p>A 2015 study explored the impact that Harvard has in the business world.</p>
+                    <a href="https://daffodilvarsity.edu.bd/" target="_blank" class="learn-more-btn">Learn more about the study</a>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>146,000</h3>
+                    <p>ventures founded by Harvard alumni</p>
+                </div>
+                <div class="stat-item">
+                    <h3>20M</h3>
+                    <p>people employed by these ventures</p>
+                </div>
+                <div class="stat-item">
+                    <h3>$3.9T</h3>
+                    <p>in combined annual revenue</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Include all your existing content sections here with the same structure -->
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Teaching & Academics</h4>
+                    <ul>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Undergraduate Programs</a></li>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Graduate Programs</a></li>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Professional Learning</a></li>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Trademark Notice</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Harvard Library</a></li>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Alumni</a></li>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Faculty</a></li>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Privacy Statement</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Get In Touch</h4>
+                    <ul>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Harvard Directory</a></li>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Maps & Directions</a></li>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Jobs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>About Harvard</h4>
+                    <ul>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Leadership</a></li>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">History</a></li>
+                        <li><a href="https://daffodilvarsity.edu.bd/" target="_blank">Work Here</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="harvard-footer-logo">
+                    <div class="harvard-shield">H</div>
+                    <div>
+                        <div style="font-size: 14px; font-weight: 500;">HARVARD</div>
+                        <div style="font-size: 10px; color: #ccc;">Copyright © 2025 The President and Fellows of Harvard College</div>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://daffodilvarsity.edu.bd/" target="_blank">📷</a>
+                    <a href="https://daffodilvarsity.edu.bd/" target="_blank">🎵</a>
+                    <a href="https://daffodilvarsity.edu.bd/" target="_blank">💼</a>
+                    <a href="https://daffodilvarsity.edu.bd/" target="_blank">📘</a>
+                    <a href="https://daffodilvarsity.edu.bd/" target="_blank">📺</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Toggle Portfolio Submenu
+        function togglePortfolioSubmenu() {
+            const submenu = document.getElementById('portfolioSubmenu');
+            const arrow = document.querySelector('.portfolio-arrow');
+            
+            if (submenu.classList.contains('show')) {
+                submenu.classList.remove('show');
+                arrow.classList.remove('rotated');
+            } else {
+                submenu.classList.add('show');
+                arrow.classList.add('rotated');
+            }
+        }
+
+        // Enhanced scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply enhanced animations
+        document.querySelectorAll('.article-card, .stat-item, .grid-item, .portfolio-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Enhanced interactive elements
+        document.querySelectorAll('.article-card, .portfolio-item').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+                this.style.boxShadow = '0 20px 40px rgba(0,0,0,0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.1)';
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
